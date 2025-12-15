@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HER Studio | Conscious & Chic Clothing</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP & Lenis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Flip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        mono: ['Manrope', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fdf2f8',
+                            100: '#fce7f3',
+                            200: '#fbcfe8',
+                            300: '#f9a8d4',
+                            400: '#f472b6',
+                            500: '#ec4899',
+                            600: '#db2777',
+                            700: '#be185d',
+                            800: '#9d174d',
+                            900: '#831843',
+                        },
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            800: '#292524',
+                            900: '#1c1917',
+                        }
+                    },
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                        'marquee-reverse': 'marquee-reverse 25s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                        'gradient': 'gradient 8s ease infinite',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'scale-in': 'scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        'marquee-reverse': {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(0%)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-500px 0' },
+                            '100%': { backgroundPosition: '500px 0' },
+                        },
+                        gradient: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: 0 },
+                            '100%': { transform: 'translateY(0)', opacity: 1 },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: 0 },
+                            '100%': { opacity: 1 },
+                        },
+                        scaleIn: {
+                            '0%': { transform: 'scale(0.95)', opacity: 0 },
+                            '100%': { transform: 'scale(1)', opacity: 1 },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        [x-cloak] { display: none !important; }
+        
+        /* Smooth Scroll Setup */
+        html.lenis {
+            height: auto;
+        }
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fafaf9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #ec4899, #db2777);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, #db2777, #be185d);
+        }
+
+        /* Utility Classes for Animation */
+        .clip-text-image {
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+        
+        .char {
+            display: inline-block;
+        }
+
+        /* Loader Styles */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #1c1917 0%, #292524 100%);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .loader-text {
+            overflow: hidden;
+            background: linear-gradient(90deg, #fff, #fbcfe8, #fff);
+            background-size: 200% 100%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            animation: gradient 3s linear infinite;
+        }
+        .loader-text span {
+            display: inline-block;
+            transform: translateY(100%);
+        }
+        
+        /* Blob Animation */
+        .blob {
+            position: absolute;
+            background: linear-gradient(45deg, rgba(236, 72, 153, 0.1), rgba(219, 39, 119, 0.05));
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: -1;
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(90deg, #ec4899, #db2777, #be185d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Glass Morphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Snap Scroll for Stories */
+        .snap-mandatory::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Hover Effects */
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-8px);
+        }
+        
+        .hover-glow {
+            transition: box-shadow 0.3s ease;
+        }
+        .hover-glow:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Shimmer Button Effect */
+        .shimmer-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.3) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(30deg);
+            animation: shimmer 3s infinite;
+        }
+        
+        /* Gradient Border */
+        .gradient-border {
+            position: relative;
+            border: double 2px transparent;
+            background-image: linear-gradient(white, white), 
+                              linear-gradient(45deg, #ec4899, #db2777, #be185d);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+    </style>
+</head>
+<body class="antialiased text-stone-800 bg-white overflow-x-hidden" x-data="{ cartOpen: false, mobileMenuOpen: false, searchOpen: false, activeMood: null }">
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="blob w-96 h-96 top-1/4 left-1/4 animate-blob"></div>
+            <div class="blob w-96 h-96 top-1/3 right-1/4 animate-blob animation-delay-2000"></div>
+            <div class="blob w-96 h-96 bottom-1/4 left-1/3 animate-blob animation-delay-4000"></div>
+        </div>
+        <div class="loader-text font-serif text-5xl md:text-7xl font-bold tracking-tighter z-10">
+            <span>H</span><span>E</span><span>R</span><span class="text-brand-500">.</span><span>S</span><span>T</span><span>U</span><span>D</span><span>I</span><span>O</span>
+        </div>
+    </div>
+
+    <!-- Announcement Bar -->
+    <div class="bg-gradient-to-r from-brand-800 to-brand-900 text-white text-xs md:text-sm font-medium py-3 text-center tracking-[0.2em] uppercase z-50 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-shimmer"></div>
+        <div class="relative z-10">
+            <i class="fas fa-shipping-fast mr-2"></i> Free shipping on orders over $100 
+            <span class="mx-4">•</span>
+            <span class="font-bold">Join the tribe</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-40 transition-all duration-300" id="navbar">
+        <div class="absolute inset-0 bg-white/90 backdrop-blur-lg border-b border-stone-100 transition-all duration-300" id="nav-bg"></div>
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="text-stone-800 hover:text-brand-700 p-2 transition-all hover:scale-110 active:scale-95">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path x-show="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
+                            <path x-show="mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Desktop Nav Links (Left) -->
+                <div class="hidden md:flex space-x-10 items-center">
+                    <a href="#" class="nav-link text-xs font-medium hover:text-brand-700 transition-all duration-300 uppercase tracking-[0.15em] relative group">
+                        <span class="relative z-10">Shop All</span>
+                        <span class="absolute -bottom-1 left-0 w-0 h-[2px] bg-gradient-to-r from-brand-500 to-brand-600 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#new" class="nav-link text-xs font-medium hover:text-brand-700 transition-all duration-300 uppercase tracking-[0.15em] relative group">
+                        <span class="relative z-10">New Arrivals</span>
+                        <span class="absolute -bottom-1 left-0 w-0 h-[2px] bg-gradient-to-r from-brand-500 to-brand-600 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#collections" class="nav-link text-xs font-medium hover:text-brand-700 transition-all duration-300 uppercase tracking-[0.15em] relative group">
+                        <span class="relative z-10">Collections</span>
+                        <span class="absolute -bottom-1 left-0 w-0 h-[2px] bg-gradient-to-r from-brand-500 to-brand-600 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                </div>
+
+                <!-- Logo (Center) -->
+                <div class="flex-shrink-0 flex items-center justify-center absolute left-1/2 transform -translate-x-1/2">
+                    <a href="#" class="font-serif text-3xl font-bold tracking-tighter text-stone-900 group relative">
+                        <span class="relative z-10">HER<span class="gradient-text">.</span>STUDIO</span>
+                        <span class="absolute inset-0 blur-xl opacity-30 bg-gradient-to-r from-brand-400 to-brand-600 group-hover:opacity-50 transition-opacity duration-300"></span>
+                    </a>
+                </div>
+
+                <!-- Icons (Right) -->
+                <div class="flex items-center space-x-4 md:space-x-8">
+                    <button @click="searchOpen = !searchOpen" class="text-stone-800 hover:text-brand-700 transition-all duration-300 hover:scale-110 active:scale-95">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                    <a href="#" class="hidden md:block text-stone-800 hover:text-brand-700 transition-all duration-300 hover:scale-110">
+                        <i class="far fa-user text-lg"></i>
+                    </a>
+                    <button @click="cartOpen = true" class="text-stone-800 hover:text-brand-700 transition-all duration-300 hover:scale-110 active:scale-95 relative group">
+                        <i class="fas fa-shopping-bag text-lg"></i>
+                        <span class="absolute -top-1 -right-1 bg-gradient-to-r from-brand-600 to-brand-700 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center transform group-hover:scale-110 transition-transform animate-pulse-slow">2</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenuOpen" 
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 -translate-y-4"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100 translate-y-0"
+             x-transition:leave-end="opacity-0 -translate-y-4"
+             @click.away="mobileMenuOpen = false"
+             class="md:hidden glass border-t border-white/30 absolute w-full left-0 z-50 shadow-2xl" x-cloak>
+            <div class="px-6 pt-4 pb-8 space-y-4">
+                <a href="#" class="block text-lg font-serif italic text-stone-900 hover:text-brand-700 transition-colors py-2 border-b border-white/20">Shop All</a>
+                <a href="#" class="block text-lg font-serif italic text-stone-900 hover:text-brand-700 transition-colors py-2 border-b border-white/20">New Arrivals</a>
+                <a href="#" class="block text-lg font-serif italic text-stone-900 hover:text-brand-700 transition-colors py-2 border-b border-white/20">Best Sellers</a>
+                <a href="#" class="block text-lg font-serif italic text-stone-900 hover:text-brand-700 transition-colors py-2">Sustainability</a>
+                <div class="border-t border-stone-100 mt-6 pt-6 flex flex-col space-y-3">
+                    <a href="#" class="text-xs uppercase tracking-widest text-gray-500 hover:text-brand-700 transition-colors"><i class="far fa-user mr-2"></i> My Account</a>
+                    <a href="#" class="text-xs uppercase tracking-widest text-gray-500 hover:text-brand-700 transition-colors"><i class="fas fa-sign-out-alt mr-2"></i> Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Overlay -->
+    <div x-show="searchOpen" class="relative z-[60]" x-cloak>
+        <div class="fixed inset-0 bg-stone-900/60 backdrop-blur-lg transition-opacity duration-500" @click="searchOpen = false"></div>
+        <div class="fixed top-0 left-0 w-full bg-white pt-24 pb-12 shadow-2xl transform transition-all duration-500"
+             x-show="searchOpen"
+             x-transition:enter="transition ease-out duration-500"
+             x-transition:enter-start="-translate-y-full"
+             x-transition:enter-end="translate-y-0"
+             x-transition:leave="transition ease-in duration-300"
+             x-transition:leave-start="translate-y-0"
+             x-transition:leave-end="-translate-y-full">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="relative flex items-center border-b-2 border-stone-200 focus-within:border-brand-600 transition-colors duration-300 pb-4">
+                    <i class="fas fa-search text-2xl text-stone-400 mr-6"></i>
+                    <input type="text" placeholder="Search for sustainable fashion..." class="w-full text-3xl md:text-5xl outline-none placeholder-stone-300 font-serif italic text-stone-900 bg-transparent">
+                    <button @click="searchOpen = false" class="ml-6 text-stone-400 hover:text-stone-900 transition-colors">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <div class="mt-8">
+                    <p class="text-xs font-bold uppercase tracking-widest text-stone-400 mb-4">Trending Now</p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="#" class="px-4 py-2 bg-stone-100 rounded-full text-sm hover:bg-stone-200 transition-all duration-300 hover:-translate-y-1">Linen Blazer</a>
+                        <a href="#" class="px-4 py-2 bg-stone-100 rounded-full text-sm hover:bg-stone-200 transition-all duration-300 hover:-translate-y-1">Silk Dress</a>
+                        <a href="#" class="px-4 py-2 bg-stone-100 rounded-full text-sm hover:bg-stone-200 transition-all duration-300 hover:-translate-y-1">Wide Leg Denim</a>
+                        <a href="#" class="px-4 py-2 bg-stone-100 rounded-full text-sm hover:bg-stone-200 transition-all duration-300 hover:-translate-y-1">Sustainable Activewear</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="relative h-screen min-h-[800px] overflow-hidden bg-gradient-to-br from-stone-900 via-stone-800 to-brand-900">
+        <!-- Animated Background -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-br from-black/40 to-brand-900/30 z-10"></div>
+            <div class="absolute inset-0 overflow-hidden">
+                <div class="blob w-[800px] h-[800px] -top-1/4 -left-1/4 animate-blob opacity-20"></div>
+                <div class="blob w-[600px] h-[600px] top-1/2 -right-1/4 animate-blob animation-delay-2000 opacity-15"></div>
+            </div>
+            <img id="hero-image" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop" alt="Hero" class="w-full h-full object-cover object-center scale-110 opacity-0">
+        </div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-10 h-full flex flex-col justify-center items-center text-center px-4 max-w-[1440px] mx-auto">
+            <div class="overflow-hidden mb-6">
+                <p id="hero-subtitle" class="text-white/90 text-sm md:text-base font-medium tracking-[0.3em] uppercase transform translate-y-full">
+                    <span class="inline-block animate-float">♻️</span> Sustainable <span class="mx-4">•</span> Ethical <span class="mx-4">•</span> Timeless
+                </p>
+            </div>
+            
+            <h1 class="font-serif text-6xl md:text-8xl lg:text-9xl text-white leading-[0.9] mb-10 overflow-hidden tracking-tight">
+                <span class="hero-line block transform translate-y-full">Wear Your</span>
+                <span class="hero-line block transform translate-y-full italic font-light gradient-text">Confidence</span>
+                <span class="hero-line block transform translate-y-full">Fiercely</span>
+            </h1>
+            
+            <div class="overflow-hidden mt-12">
+                <a href="#new" id="hero-btn" class="inline-block shimmer-btn bg-gradient-to-r from-brand-600 to-brand-700 text-white px-12 py-4 text-sm md:text-base font-bold tracking-[0.2em] uppercase hover:shadow-2xl transition-all duration-300 transform translate-y-[200%] opacity-0 hover:scale-105 active:scale-95 rounded-full shadow-lg">
+                    Shop The Collection <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10">
+            <div class="animate-bounce">
+                <i class="fas fa-chevron-down text-white text-xl opacity-70"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Marquee / Trust Bar -->
+    <div class="bg-gradient-to-r from-brand-800 via-brand-700 to-brand-800 py-5 overflow-hidden relative z-20">
+        <div class="flex whitespace-nowrap animate-marquee items-center text-xs md:text-sm font-medium tracking-[0.2em] text-white/90 uppercase">
+            <span class="mx-8"><i class="fas fa-leaf mr-2"></i> Ethically Made</span> 
+            <span class="text-brand-300 mx-2">•</span>
+            <span class="mx-8"><i class="fas fa-heart mr-2"></i> Cruelty Free</span> 
+            <span class="text-brand-300 mx-2">•</span>
+            <span class="mx-8"><i class="fas fa-star mr-2"></i> Premium Fabric</span> 
+            <span class="text-brand-300 mx-2">•</span>
+            <span class="mx-8"><i class="fas fa-expand mr-2"></i> Inclusive Sizing</span> 
+            <span class="text-brand-300 mx-2">•</span>
+            <span class="mx-8"><i class="fas fa-globe mr-2"></i> Carbon Neutral</span> 
+            <span class="text-brand-300 mx-2">•</span>
+        </div>
+    </div>
+
+    <!-- Shop by Mood (Animated Grid) -->
+    <section class="py-24 md:py-32 bg-white relative overflow-hidden" id="collections">
+        <div class="absolute inset-0 bg-gradient-to-b from-white via-brand-50/30 to-white"></div>
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="flex flex-col items-center mb-20 text-center gsap-fade-up">
+                <span class="gradient-text text-xs font-bold tracking-[0.2em] uppercase mb-4 animate-pulse-slow">Curated For You</span>
+                <h2 class="font-serif text-5xl md:text-6xl text-stone-900 mb-6">Shop By Vibe</h2>
+                <p class="text-stone-600 text-lg max-w-md">Discover collections designed for every moment of your life</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <a href="#" @mouseenter="activeMood = 1" @mouseleave="activeMood = null" 
+                   class="group block relative overflow-hidden mood-card opacity-0 translate-y-10 hover-lift hover-glow rounded-3xl transition-all duration-500">
+                    <div class="aspect-[3/4] overflow-hidden bg-stone-100 relative rounded-3xl">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1548624149-f3219de155da?q=80&w=1000&auto=format&fit=crop" alt="Lounge" 
+                             class="w-full h-full object-cover transition-all duration-[1.5s] ease-out group-hover:scale-110 group-hover:rotate-2">
+                        <div class="absolute bottom-8 left-8 right-8 z-20 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <h3 class="font-serif text-3xl text-white italic mb-2">Slow Sunday</h3>
+                            <p class="text-white/90 text-sm uppercase tracking-widest">Lounge & Intimates</p>
+                        </div>
+                        <div class="absolute top-8 right-8 w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center transform translate-x-4 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-500">
+                            <i class="fas fa-arrow-right text-white"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 2 -->
+                <a href="#" @mouseenter="activeMood = 2" @mouseleave="activeMood = null" 
+                   class="group block relative overflow-hidden mood-card opacity-0 translate-y-10 hover-lift hover-glow rounded-3xl transition-all duration-500">
+                    <div class="aspect-[3/4] overflow-hidden bg-stone-100 relative rounded-3xl">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=1000&auto=format&fit=crop" alt="Work" 
+                             class="w-full h-full object-cover transition-all duration-[1.5s] ease-out group-hover:scale-110 group-hover:rotate-2">
+                        <div class="absolute bottom-8 left-8 right-8 z-20 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <h3 class="font-serif text-3xl text-white italic mb-2">9 to 5 Chic</h3>
+                            <p class="text-white/90 text-sm uppercase tracking-widest">Workwear</p>
+                        </div>
+                        <div class="absolute top-8 right-8 w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center transform translate-x-4 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-500">
+                            <i class="fas fa-arrow-right text-white"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 3 -->
+                <a href="#" @mouseenter="activeMood = 3" @mouseleave="activeMood = null" 
+                   class="group block relative overflow-hidden mood-card opacity-0 translate-y-10 hover-lift hover-glow rounded-3xl transition-all duration-500">
+                    <div class="aspect-[3/4] overflow-hidden bg-stone-100 relative rounded-3xl">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&w=1000&auto=format&fit=crop" alt="Date Night" 
+                             class="w-full h-full object-cover transition-all duration-[1.5s] ease-out group-hover:scale-110 group-hover:rotate-2">
+                        <div class="absolute bottom-8 left-8 right-8 z-20 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <h3 class="font-serif text-3xl text-white italic mb-2">Golden Hour</h3>
+                            <p class="text-white/90 text-sm uppercase tracking-widest">Dresses & Sets</p>
+                        </div>
+                        <div class="absolute top-8 right-8 w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center transform translate-x-4 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-500">
+                            <i class="fas fa-arrow-right text-white"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 4 -->
+                <a href="#" @mouseenter="activeMood = 4" @mouseleave="activeMood = null" 
+                   class="group block relative overflow-hidden mood-card opacity-0 translate-y-10 hover-lift hover-glow rounded-3xl transition-all duration-500">
+                    <div class="aspect-[3/4] overflow-hidden bg-stone-100 relative rounded-3xl">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop" alt="Everyday" 
+                             class="w-full h-full object-cover transition-all duration-[1.5s] ease-out group-hover:scale-110 group-hover:rotate-2">
+                        <div class="absolute bottom-8 left-8 right-8 z-20 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <h3 class="font-serif text-3xl text-white italic mb-2">Effortless</h3>
+                            <p class="text-white/90 text-sm uppercase tracking-widest">Denim & Basics</p>
+                        </div>
+                        <div class="absolute top-8 right-8 w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center transform translate-x-4 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-500">
+                            <i class="fas fa-arrow-right text-white"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured / Parallax Section -->
+    <section class="py-24 bg-gradient-to-b from-white to-brand-50 relative overflow-hidden" id="new">
+        <div class="absolute top-1/2 left-0 w-full h-1/2 bg-gradient-to-r from-brand-100/20 to-transparent skew-y-6 transform -translate-y-1/2"></div>
+        
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                <div class="gsap-fade-right">
+                    <h2 class="font-serif text-5xl md:text-6xl text-stone-900 mb-4">HER Favorites</h2>
+                    <p class="text-stone-600 text-lg font-light max-w-md">Pieces that tell a story. Consciously crafted for the modern muse.</p>
+                </div>
+                <a href="#" class="hidden md:flex items-center gap-3 group mt-8 md:mt-0 bg-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                    <span class="text-sm font-bold uppercase tracking-widest group-hover:text-brand-700 transition-colors">View All</span>
+                    <span class="w-6 h-6 rounded-full bg-gradient-to-r from-brand-600 to-brand-700 text-white flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fas fa-arrow-right text-xs"></i>
+                    </span>
+                </a>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Product 1 -->
+                <div class="product-card group cursor-pointer hover-lift">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-white relative rounded-2xl shadow-lg">
+                         <span class="absolute top-4 left-4 glass px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest z-10 text-stone-900">Best Seller</span>
+                        <button class="absolute top-4 right-4 w-10 h-10 rounded-full glass flex items-center justify-center z-10 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <i class="far fa-heart text-stone-700"></i>
+                        </button>
+                        <img src="https://images.unsplash.com/photo-1583846783214-7229a91b20ed?q=80&w=1000&auto=format&fit=crop" 
+                             class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 z-0">
+                        <img src="https://images.unsplash.com/photo-1596783437088-0d9574652c56?q=80&w=1000&auto=format&fit=crop" 
+                             class="absolute inset-0 h-full w-full object-cover transition-opacity duration-700 opacity-0 group-hover:opacity-100 z-10">
+                        
+                        <div class="absolute bottom-4 left-4 right-4 translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-20">
+                            <button class="w-full bg-gradient-to-r from-brand-600 to-brand-700 text-white py-3 uppercase text-xs font-bold tracking-widest hover:shadow-xl transition-all duration-300 rounded-full active:scale-95">Add to Bag</button>
+                        </div>
+                    </div>
+                    <div class="mt-5">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-serif text-lg text-stone-900 group-hover:text-brand-700 transition-colors">The Silk Slip Dress</h3>
+                            <p class="text-sm font-medium text-stone-900">$128</p>
+                        </div>
+                        <p class="text-xs text-stone-500 uppercase tracking-widest mt-1">Champagne</p>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-amber-400">
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star-half-alt text-xs"></i>
+                            </div>
+                            <span class="text-xs text-stone-500 ml-2">(48)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card group cursor-pointer hover-lift">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-white relative rounded-2xl shadow-lg">
+                        <span class="absolute top-4 left-4 bg-gradient-to-r from-brand-600 to-brand-700 text-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest z-10 rounded-full">New</span>
+                        <button class="absolute top-4 right-4 w-10 h-10 rounded-full glass flex items-center justify-center z-10 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <i class="far fa-heart text-stone-700"></i>
+                        </button>
+                        <img src="https://images.unsplash.com/photo-1551163943-3f6a2b03d28c?q=80&w=1000&auto=format&fit=crop" 
+                             class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 z-0">
+                         <img src="https://images.unsplash.com/photo-1515347619252-60a6bf4fffce?q=80&w=1000&auto=format&fit=crop" 
+                              class="absolute inset-0 h-full w-full object-cover transition-opacity duration-700 opacity-0 group-hover:opacity-100 z-10">
+                        
+                        <div class="absolute bottom-4 left-4 right-4 translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-20">
+                            <button class="w-full bg-gradient-to-r from-brand-600 to-brand-700 text-white py-3 uppercase text-xs font-bold tracking-widest hover:shadow-xl transition-all duration-300 rounded-full active:scale-95">Add to Bag</button>
+                        </div>
+                    </div>
+                    <div class="mt-5">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-serif text-lg text-stone-900 group-hover:text-brand-700 transition-colors">Structured Linen Blazer</h3>
+                            <p class="text-sm font-medium text-stone-900">$140</p>
+                        </div>
+                        <p class="text-xs text-stone-500 uppercase tracking-widest mt-1">Sand</p>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-amber-400">
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="far fa-star text-xs"></i>
+                            </div>
+                            <span class="text-xs text-stone-500 ml-2">(36)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card group cursor-pointer hover-lift">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-white relative rounded-2xl shadow-lg">
+                        <button class="absolute top-4 right-4 w-10 h-10 rounded-full glass flex items-center justify-center z-10 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <i class="far fa-heart text-stone-700"></i>
+                        </button>
+                        <img src="https://images.unsplash.com/photo-1572804013427-4d7ca7268217?q=80&w=1000&auto=format&fit=crop" 
+                             class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 z-0">
+                         <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1000&auto=format&fit=crop" 
+                              class="absolute inset-0 h-full w-full object-cover transition-opacity duration-700 opacity-0 group-hover:opacity-100 z-10">
+                        <div class="absolute bottom-4 left-4 right-4 translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-20">
+                            <button class="w-full bg-gradient-to-r from-brand-600 to-brand-700 text-white py-3 uppercase text-xs font-bold tracking-widest hover:shadow-xl transition-all duration-300 rounded-full active:scale-95">Add to Bag</button>
+                        </div>
+                    </div>
+                    <div class="mt-5">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-serif text-lg text-stone-900 group-hover:text-brand-700 transition-colors">Garden Party Midi</h3>
+                            <p class="text-sm font-medium text-stone-900">$110</p>
+                        </div>
+                        <p class="text-xs text-stone-500 uppercase tracking-widest mt-1">Floral</p>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-amber-400">
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                            </div>
+                            <span class="text-xs text-stone-500 ml-2">(52)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card group cursor-pointer hover-lift">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-white relative rounded-2xl shadow-lg">
+                        <button class="absolute top-4 right-4 w-10 h-10 rounded-full glass flex items-center justify-center z-10 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <i class="far fa-heart text-stone-700"></i>
+                        </button>
+                        <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?q=80&w=1000&auto=format&fit=crop" 
+                             class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 z-0">
+                        <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?q=80&w=1000&auto=format&fit=crop" 
+                             class="absolute inset-0 h-full w-full object-cover transition-opacity duration-700 opacity-0 group-hover:opacity-100 z-10">
+                        <div class="absolute bottom-4 left-4 right-4 translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-20">
+                            <button class="w-full bg-gradient-to-r from-brand-600 to-brand-700 text-white py-3 uppercase text-xs font-bold tracking-widest hover:shadow-xl transition-all duration-300 rounded-full active:scale-95">Add to Bag</button>
+                        </div>
+                    </div>
+                    <div class="mt-5">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-serif text-lg text-stone-900 group-hover:text-brand-700 transition-colors">The Poet Blouse</h3>
+                            <p class="text-sm font-medium text-stone-900">$85</p>
+                        </div>
+                        <p class="text-xs text-stone-500 uppercase tracking-widest mt-1">White</p>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-amber-400">
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star-half-alt text-xs"></i>
+                            </div>
+                            <span class="text-xs text-stone-500 ml-2">(41)</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Values / Full Width -->
+    <section class="py-24 bg-gradient-to-br from-stone-900 via-stone-800 to-brand-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.05"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]"></div>
+        </div>
+        
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                 <div class="order-2 md:order-1 space-y-12">
+                     <div class="value-item flex gap-6 items-start opacity-0 transform translate-x-10">
+                         <div class="w-14 h-14 rounded-full bg-gradient-to-r from-brand-600 to-brand-700 flex items-center justify-center shrink-0 shadow-lg">
+                             <span class="font-serif italic text-xl text-white">01</span>
+                         </div>
+                         <div>
+                             <h3 class="text-2xl font-serif mb-2 text-white">Planet Conscious</h3>
+                             <p class="text-white/60 font-light leading-relaxed">We use 100% recycled packaging and carbon-neutral shipping on every order, because looking good shouldn't cost the Earth.</p>
+                         </div>
+                     </div>
+                     <div class="value-item flex gap-6 items-start opacity-0 transform translate-x-10">
+                         <div class="w-14 h-14 rounded-full bg-gradient-to-r from-brand-600 to-brand-700 flex items-center justify-center shrink-0 shadow-lg">
+                             <span class="font-serif italic text-xl text-white">02</span>
+                         </div>
+                         <div>
+                             <h3 class="text-2xl font-serif mb-2 text-white">Radical Transparency</h3>
+                             <p class="text-white/60 font-light leading-relaxed">Know where your clothes come from. We publish factory audits and pricing breakdowns for every single item.</p>
+                         </div>
+                     </div>
+                     <div class="value-item flex gap-6 items-start opacity-0 transform translate-x-10">
+                         <div class="w-14 h-14 rounded-full bg-gradient-to-r from-brand-600 to-brand-700 flex items-center justify-center shrink-0 shadow-lg">
+                             <span class="font-serif italic text-xl text-white">03</span>
+                         </div>
+                         <div>
+                             <h3 class="text-2xl font-serif mb-2 text-white">Inclusive by Design</h3>
+                             <p class="text-white/60 font-light leading-relaxed">Style has no size limit. Our entire collection is available in sizes XXS through 4X, fitted on real bodies.</p>
+                         </div>
+                     </div>
+                 </div>
+                 
+                 <div class="order-1 md:order-2 h-[500px] md:h-[700px] relative overflow-hidden rounded-3xl gsap-image-reveal shadow-2xl">
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent z-10"></div>
+                     <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?q=80&w=1000&auto=format&fit=crop" 
+                          class="w-full h-full object-cover">
+                     <div class="absolute bottom-8 left-8 right-8 z-20">
+                         <h3 class="font-serif text-3xl text-white mb-2">Our Story</h3>
+                         <p class="text-white/90">Founded in 2020 with a mission to redefine sustainable fashion</p>
+                     </div>
+                 </div>
+             </div>
+        </div>
+    </section>
+
+    <!-- Testimonials (Horizontal Scroll) -->
+    <section class="py-24 bg-white overflow-hidden">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+            <div class="text-center">
+                <span class="gradient-text text-xs font-bold uppercase tracking-widest mb-4 block">Community Love</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-stone-900 mb-6">Tribe Stories</h2>
+                <p class="text-stone-600 max-w-md mx-auto">What our community says about HER Studio</p>
+            </div>
+        </div>
+        
+        <div class="relative w-full">
+            <div class="flex overflow-x-auto gap-8 px-4 md:px-[max(1rem,calc((100vw-1440px)/2))] pb-12 snap-x snap-mandatory scrollbar-hide" id="stories-scroll">
+                
+                <!-- Story 1 -->
+                <div class="min-w-[300px] md:min-w-[450px] bg-gradient-to-br from-white to-stone-50 p-8 md:p-12 snap-center hover-lift rounded-3xl shadow-lg gradient-border">
+                    <div class="flex gap-1 text-amber-400 mb-6 text-xl">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <blockquote class="font-serif text-2xl md:text-3xl text-stone-800 leading-tight mb-8">"I have never felt so confident. The fabric is breathable yet substantial."</blockquote>
+                    <div class="flex items-center gap-4">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-12 h-12 rounded-full grayscale hover:grayscale-0 transition-all duration-300">
+                        <div>
+                            <cite class="not-italic font-bold text-sm uppercase tracking-widest block">Sarah M.</cite>
+                            <span class="text-xs text-stone-500 uppercase tracking-widest">Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story 2 -->
+                <div class="min-w-[300px] md:min-w-[450px] bg-gradient-to-br from-white to-stone-50 p-8 md:p-12 snap-center hover-lift rounded-3xl shadow-lg gradient-border">
+                    <div class="flex gap-1 text-amber-400 mb-6 text-xl">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <blockquote class="font-serif text-2xl md:text-3xl text-stone-800 leading-tight mb-8">"Finally, a brand that actually understands sizing. The fit is perfect, not just 'scaled up'."</blockquote>
+                    <div class="flex items-center gap-4">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-12 h-12 rounded-full grayscale hover:grayscale-0 transition-all duration-300">
+                        <div>
+                            <cite class="not-italic font-bold text-sm uppercase tracking-widest block">Jessica T.</cite>
+                            <span class="text-xs text-stone-500 uppercase tracking-widest">Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story 3 -->
+                <div class="min-w-[300px] md:min-w-[450px] bg-gradient-to-br from-white to-stone-50 p-8 md:p-12 snap-center hover-lift rounded-3xl shadow-lg gradient-border">
+                    <div class="flex gap-1 text-amber-400 mb-6 text-xl">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <blockquote class="font-serif text-2xl md:text-3xl text-stone-800 leading-tight mb-8">"The packaging was plastic-free, which I love. The Poet Blouse is my new work staple."</blockquote>
+                    <div class="flex items-center gap-4">
+                        <img src="https://randomuser.me/api/portraits/women/17.jpg" class="w-12 h-12 rounded-full grayscale hover:grayscale-0 transition-all duration-300">
+                        <div>
+                            <cite class="not-italic font-bold text-sm uppercase tracking-widest block">Emily R.</cite>
+                            <span class="text-xs text-stone-500 uppercase tracking-widest">Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Story 4 -->
+                <div class="min-w-[300px] md:min-w-[450px] bg-gradient-to-br from-white to-stone-50 p-8 md:p-12 snap-center hover-lift rounded-3xl shadow-lg gradient-border">
+                    <div class="flex gap-1 text-amber-400 mb-6 text-xl">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <blockquote class="font-serif text-2xl md:text-3xl text-stone-800 leading-tight mb-8">"Obsessed with the lounge set. Soft enough to sleep in, cute enough for errands."</blockquote>
+                    <div class="flex items-center gap-4">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" class="w-12 h-12 rounded-full grayscale hover:grayscale-0 transition-all duration-300">
+                        <div>
+                            <cite class="not-italic font-bold text-sm uppercase tracking-widest block">Priya K.</cite>
+                            <span class="text-xs text-stone-500 uppercase tracking-widest">Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-gradient-to-r from-brand-600 to-brand-700 text-white relative overflow-hidden">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="blob w-[600px] h-[600px] -top-1/2 -left-1/4 animate-blob opacity-20"></div>
+            <div class="blob w-[500px] h-[500px] top-1/2 -right-1/4 animate-blob animation-delay-3000 opacity-15"></div>
+        </div>
+        <div class="max-w-4xl mx-auto text-center px-4 relative z-10">
+            <h2 class="font-serif text-5xl md:text-6xl mb-6">Ready to Elevate Your Wardrobe?</h2>
+            <p class="text-xl text-white/90 mb-10 max-w-2xl mx-auto">Join thousands of women who've made the switch to conscious fashion.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#collections" class="bg-white text-brand-700 px-8 py-4 rounded-full font-bold tracking-widest uppercase hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 active:scale-95">
+                    Shop Collection <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+                <a href="#" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-bold tracking-widest uppercase hover:bg-white/10 transition-all duration-300 hover:-translate-y-1 active:scale-95">
+                    Our Sustainability Pledge
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-white pt-24 pb-12 border-t border-white/10">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 mb-20">
+                
+                <!-- Brand (4 cols) -->
+                <div class="md:col-span-4 space-y-6">
+                    <a href="#" class="font-serif text-4xl font-bold tracking-tighter text-white">
+                        HER<span class="gradient-text">.</span>STUDIO
+                    </a>
+                    <p class="text-stone-400 font-light leading-relaxed max-w-sm">
+                        Thoughtfully designed clothing for the modern woman. Blending ethics with aesthetics, we believe in the power of a good outfit to change your day.
+                    </p>
+                    <div class="flex space-x-6 pt-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center hover:bg-brand-700 transition-all duration-300 hover:-translate-y-1">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center hover:bg-brand-700 transition-all duration-300 hover:-translate-y-1">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-stone-800 flex items-center justify-center hover:bg-brand-700 transition-all duration-300 hover:-translate-y-1">
+                            <i class="fab fa-pinterest"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Links (2 cols) -->
+                <div class="md:col-span-2">
+                    <h4 class="text-sm font-bold uppercase tracking-widest mb-6 gradient-text">Shop</h4>
+                    <ul class="space-y-4 text-stone-400 font-light">
+                        <li><a href="#" class="hover:text-white transition-colors hover:pl-2 duration-300">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hover:pl-2 duration-300">Best Sellers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hover:pl-2 duration-300">Dresses</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hover:pl-2 duration-300">Denim</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hover:pl-2 duration-300">Accessories</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links (2 cols) -->
+                <div class="md:col-span-2">
+                    <h4 class="text-sm font-bold uppercase tracking-widest mb-6 gradient-text">Help</h4>
+                    <ul class="space-y-4 text-stone-400 font-light">
+                        <li><a href="#" class="hover:text-white transition-colors hover:pl-2 duration-300">Shipping</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hover:pl-2 duration-300">Returns</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hover:pl-2 duration-300">Sizing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hover:pl-2 duration-300">Sustainability</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hover:pl-2 duration-300">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter (4 cols) -->
+                <div class="md:col-span-4">
+                     <h4 class="text-sm font-bold uppercase tracking-widest mb-6 gradient-text">Join The Tribe</h4>
+                     <p class="text-stone-400 font-light mb-6">Sign up for early access to drops and 10% off your first order.</p>
+                     <form class="flex border-b border-stone-700 pb-2 focus-within:border-brand-400 transition-colors">
+                         <input type="email" placeholder="Your email address" class="w-full bg-transparent outline-none placeholder-stone-600 text-white pb-2">
+                         <button type="submit" class="text-xs font-bold uppercase tracking-widest gradient-text hover:opacity-80 transition-colors">
+                             Join <i class="fas fa-arrow-right ml-1"></i>
+                         </button>
+                     </form>
+                     <p class="text-xs text-stone-500 mt-4">By subscribing, you agree to our Privacy Policy and consent to receive updates.</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-stone-500 uppercase tracking-widest">
+                <p>&copy; 2024 HER Studio Clothing. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms</a>
+                    <a href="#" class="hover:text-white transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar (Alpine) -->
+    <div class="relative z-[70]" aria-labelledby="slide-over-title" role="dialog" aria-modal="true" x-show="cartOpen" x-cloak>
+        <div class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm transition-opacity" @click="cartOpen = false" x-show="cartOpen" x-transition.opacity></div>
+        <div class="fixed inset-0 overflow-hidden">
+            <div class="absolute inset-0 overflow-hidden">
+                <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-0 md:pl-10">
+                    <div class="pointer-events-auto w-screen max-w-md transition-transform transform"
+                         x-show="cartOpen"
+                         x-transition:enter="transform transition ease-out duration-500"
+                         x-transition:enter-start="translate-x-full"
+                         x-transition:enter-end="translate-x-0"
+                         x-transition:leave="transform transition ease-in duration-500"
+                         x-transition:leave-start="translate-x-0"
+                         x-transition:leave-end="translate-x-full">
+                        
+                        <div class="flex h-full flex-col overflow-y-scroll bg-white shadow-2xl">
+                            <div class="flex-1 overflow-y-auto px-6 py-8">
+                                <div class="flex items-start justify-between border-b border-stone-100 pb-6 mb-6">
+                                    <h2 class="text-2xl font-serif text-stone-900" id="slide-over-title">Your Bag <span class="gradient-text">(2)</span></h2>
+                                    <button type="button" class="text-stone-400 hover:text-stone-900 transition-colors" @click="cartOpen = false">
+                                        <span class="sr-only">Close panel</span>
+                                        <i class="fas fa-times text-xl"></i>
+                                    </button>
+                                </div>
+
+                                <div class="flow-root">
+                                    <ul role="list" class="-my-6 divide-y divide-stone-100">
+                                        <!-- Cart Item 1 -->
+                                        <li class="flex py-8">
+                                            <div class="h-24 w-24 flex-shrink-0 overflow-hidden border border-stone-100 rounded-lg">
+                                                <img src="https://images.unsplash.com/photo-1551163943-3f6a2b03d28c?q=80&w=200&auto=format&fit=crop" class="h-full w-full object-cover object-center">
+                                            </div>
+                                            <div class="ml-6 flex flex-1 flex-col">
+                                                <div>
+                                                    <div class="flex justify-between text-base font-medium text-stone-900">
+                                                        <h3 class="font-serif"><a href="#">Linen Blazer</a></h3>
+                                                        <p class="ml-4 font-bold">$140</p>
+                                                    </div>
+                                                    <p class="mt-1 text-sm text-stone-500">Sand / M</p>
+                                                </div>
+                                                <div class="flex flex-1 items-end justify-between text-sm">
+                                                    <div class="flex items-center border border-stone-200 rounded-full">
+                                                        <button class="px-3 py-1 hover:bg-stone-100 rounded-l-full">-</button>
+                                                        <span class="px-3 text-stone-600 border-x border-stone-200">1</span>
+                                                        <button class="px-3 py-1 hover:bg-stone-100 rounded-r-full">+</button>
+                                                    </div>
+                                                    <button type="button" class="font-medium text-brand-600 hover:text-brand-500 text-xs uppercase tracking-widest">
+                                                        <i class="fas fa-trash mr-1"></i> Remove
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </li>
+
+                                        <!-- Cart Item 2 -->
+                                        <li class="flex py-8">
+                                            <div class="h-24 w-24 flex-shrink-0 overflow-hidden border border-stone-100 rounded-lg">
+                                                <img src="https://images.unsplash.com/photo-1583846783214-7229a91b20ed?q=80&w=200&auto=format&fit=crop" class="h-full w-full object-cover object-center">
+                                            </div>
+                                            <div class="ml-6 flex flex-1 flex-col">
+                                                <div>
+                                                    <div class="flex justify-between text-base font-medium text-stone-900">
+                                                        <h3 class="font-serif"><a href="#">Silk Slip Dress</a></h3>
+                                                        <p class="ml-4 font-bold">$128</p>
+                                                    </div>
+                                                    <p class="mt-1 text-sm text-stone-500">Champagne / S</p>
+                                                </div>
+                                                <div class="flex flex-1 items-end justify-between text-sm">
+                                                    <div class="flex items-center border border-stone-200 rounded-full">
+                                                        <button class="px-3 py-1 hover:bg-stone-100 rounded-l-full">-</button>
+                                                        <span class="px-3 text-stone-600 border-x border-stone-200">1</span>
+                                                        <button class="px-3 py-1 hover:bg-stone-100 rounded-r-full">+</button>
+                                                    </div>
+                                                    <button type="button" class="font-medium text-brand-600 hover:text-brand-500 text-xs uppercase tracking-widest">
+                                                        <i class="fas fa-trash mr-1"></i> Remove
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="border-t border-stone-100 px-6 py-8 bg-gradient-to-b from-stone-50 to-white">
+                                <div class="flex justify-between text-base font-medium text-stone-900 mb-2">
+                                    <p class="font-serif text-lg">Subtotal</p>
+                                    <p class="font-serif text-lg">$268.00</p>
+                                </div>
+                                <p class="mt-0.5 text-xs text-stone-400 mb-6">Shipping and taxes calculated at checkout.</p>
+                                <a href="#" class="flex items-center justify-center bg-gradient-to-r from-brand-600 to-brand-700 px-6 py-4 text-base font-medium text-white shadow-lg hover:shadow-xl transition-all duration-300 tracking-widest uppercase text-sm rounded-full active:scale-95">
+                                    <i class="fas fa-lock mr-2"></i> Secure Checkout
+                                </a>
+                                <div class="mt-6 flex justify-center text-center text-sm text-stone-500">
+                                    <button type="button" class="font-medium text-stone-900 hover:text-brand-600 transition-colors uppercase tracking-widest text-xs" @click="cartOpen = false">
+                                        <i class="fas fa-arrow-left mr-2"></i> Continue Shopping
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animation Scripts -->
+    <script>
+        // Initialize Lenis for Smooth Scrolling
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+        })
+
+        function raf(time) {
+            lenis.raf(time)
+            requestAnimationFrame(raf)
+        }
+
+        requestAnimationFrame(raf)
+
+        // Integrate Lenis with GSAP ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Preloader Animation
+        window.addEventListener("load", () => {
+            const tl = gsap.timeline();
+
+            // Animate Loader Text
+            tl.to(".loader-text span", {
+                y: 0,
+                duration: 1,
+                stagger: 0.1,
+                ease: "power4.out"
+            })
+            .to("#preloader .blob", {
+                scale: 1.5,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.2,
+                ease: "power2.out"
+            }, "-=0.5")
+            .to(".loader-text span", {
+                y: "-100%",
+                duration: 0.8,
+                stagger: 0.05,
+                ease: "power4.in",
+            }, "-=0.5")
+            .to("#preloader", {
+                y: "-100%",
+                duration: 1,
+                ease: "power2.inOut"
+            }, "-=0.3")
+            // Hero Animations Start Here
+            .to("#hero-image", {
+                scale: 1,
+                opacity: 1,
+                duration: 2,
+                ease: "power2.out"
+            }, "-=0.8")
+            .to("#hero-subtitle", {
+                y: 0,
+                duration: 1,
+                ease: "power3.out"
+            }, "-=1.5")
+            .to(".hero-line", {
+                y: 0,
+                duration: 1.2,
+                stagger: 0.2,
+                ease: "power4.out"
+            }, "-=1.2")
+            .to("#hero-btn", {
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                ease: "power3.out"
+            }, "-=0.8");
+        });
+
+        // Scroll Animations using GSAP ScrollTrigger
+        
+        // Navbar blur on scroll
+        ScrollTrigger.create({
+            start: "top top",
+            end: "max",
+            onUpdate: (self) => {
+                const navBg = document.getElementById('nav-bg');
+                if (self.progress > 0.05) {
+                    navBg.classList.add('opacity-100', 'shadow-md');
+                } else {
+                    navBg.classList.remove('opacity-100', 'shadow-md');
+                }
+            }
+        });
+
+        // Mood Cards Stagger
+        gsap.utils.toArray('.mood-card').forEach((card, i) => {
+            gsap.to(card, {
+                scrollTrigger: {
+                    trigger: "#collections",
+                    start: "top 70%",
+                },
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                delay: i * 0.15,
+                ease: "power3.out"
+            });
+        });
+
+        // Fade Up Elements
+        gsap.utils.toArray('.gsap-fade-up').forEach(element => {
+            gsap.from(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: "top 80%",
+                },
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                ease: "power3.out"
+            });
+        });
+
+        // Fade Right Elements
+        gsap.utils.toArray('.gsap-fade-right').forEach(element => {
+            gsap.from(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: "top 80%",
+                },
+                x: -50,
+                opacity: 0,
+                duration: 1,
+                ease: "power3.out"
+            });
+        });
+
+        // Product Cards Stagger
+        ScrollTrigger.batch(".product-card", {
+            start: "top 85%",
+            onEnter: batch => gsap.to(batch, {opacity: 1, y: 0, stagger: 0.15, duration: 1, ease: "power3.out"}),
+            onEnterBack: batch => gsap.to(batch, {opacity: 1, y: 0, stagger: 0.15, duration: 1}),
+        });
+        
+        // Initial state for batch
+        gsap.set(".product-card", {y: 60, opacity: 0});
+
+        // Value Items Animation
+        gsap.utils.toArray('.value-item').forEach((item, i) => {
+            gsap.to(item, {
+                scrollTrigger: {
+                    trigger: ".value-item",
+                    start: "top 80%",
+                },
+                x: 0,
+                opacity: 1,
+                duration: 0.8,
+                delay: i * 0.2,
+                ease: "power2.out"
+            });
+        });
+
+        // Image Reveal with Parallax
+        gsap.from(".gsap-image-reveal img", {
+            scrollTrigger: {
+                trigger: ".gsap-image-reveal",
+                start: "top 70%",
+                scrub: 1
+            },
+            scale: 1.2,
+            duration: 1,
+            ease: "none"
+        });
+
+        // Hero Parallax Effect
+        gsap.to("#hero-image", {
+            scrollTrigger: {
+                trigger: ".hero",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            },
+            y: "30%",
+            ease: "none"
+        });
+
+        // Floating Elements Animation
+        gsap.to(".animate-float", {
+            y: 10,
+            duration: 2,
+            repeat: -1,
+            yoyo: true,
+            ease: "power1.inOut"
+        });
+
+        // Add to cart button animation
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                // Create ripple effect
+                let ripple = document.createElement('span');
+                let rect = this.getBoundingClientRect();
+                let size = Math.max(rect.width, rect.height);
+                let x = e.clientX - rect.left - size/2;
+                let y = e.clientY - rect.top - size/2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.7);
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    width: ${size}px;
+                    height: ${size}px;
+                    top: ${y}px;
+                    left: ${x}px;
+                `;
+                
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add CSS for ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+    </script>
+</body>
+</html>
